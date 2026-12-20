@@ -11,5 +11,7 @@ def ping() -> str:
 
 def lookup_club_room(club_id: str) -> str:
     """Найти аудиторию клуба по точному идентификатору"""
-    # TODO: найдите клуб в SCHEDULE и верните аудиторию или «Клуб не найден»
-    raise NotImplementedError("TODO: lookup_club_room")
+    for m in SCHEDULE:
+        if (m["club_id"] == club_id):
+            return m["room"]
+    return "Клуб не найден"
